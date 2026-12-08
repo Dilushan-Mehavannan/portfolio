@@ -138,14 +138,14 @@ function init3DVideographyEngine() {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
   // Lighting Setup
-  const ambientLight = new THREE.AmbientLight(0x0a1224, 2.8);
+  const ambientLight = new THREE.AmbientLight(0x16181d, 2.8);
   scene.add(ambientLight);
 
-  const dirLight1 = new THREE.DirectionalLight(0xe5a93c, 2.2);
+  const dirLight1 = new THREE.DirectionalLight(0xe11d48, 2.0);
   dirLight1.position.set(35, 50, 25);
   scene.add(dirLight1);
 
-  const dirLight2 = new THREE.DirectionalLight(0x00f0ff, 2.0);
+  const dirLight2 = new THREE.DirectionalLight(0x00e676, 2.0);
   dirLight2.position.set(-35, 40, -25);
   scene.add(dirLight2);
 
@@ -153,10 +153,10 @@ function init3DVideographyEngine() {
   const boardGroup = new THREE.Group();
   scene.add(boardGroup);
 
-  // 1. PCB Board Substrate Mesh (Vast Silicon Board)
+  // 1. PCB Board Substrate Mesh (Charcoal Silicon Board)
   const boardGeo = new THREE.BoxGeometry(70, 1.5, 50);
   const boardMat = new THREE.MeshStandardMaterial({
-    color: 0x060b1a,
+    color: 0x0e0f11,
     roughness: 0.25,
     metalness: 0.85
   });
@@ -164,22 +164,22 @@ function init3DVideographyEngine() {
   pcbBoard.position.y = -0.75;
   boardGroup.add(pcbBoard);
 
-  // 2. Copper Ground Grid Lines
-  const gridHelper = new THREE.GridHelper(68, 34, 0xe5a93c, 0x14203e);
+  // 2. Charcoal & Crimson Grid Lines
+  const gridHelper = new THREE.GridHelper(68, 34, 0xe11d48, 0x1e2026);
   gridHelper.position.y = 0.02;
   boardGroup.add(gridHelper);
 
   // 3. Central CPU Processor Chip
   const cpuGroup = new THREE.Group();
   const cpuGeo = new THREE.BoxGeometry(14, 2.0, 14);
-  const cpuMat = new THREE.MeshStandardMaterial({ color: 0x080e1c, roughness: 0.2, metalness: 0.9 });
+  const cpuMat = new THREE.MeshStandardMaterial({ color: 0x141619, roughness: 0.2, metalness: 0.9 });
   const cpuMesh = new THREE.Mesh(cpuGeo, cpuMat);
   cpuMesh.position.y = 1.0;
   cpuGroup.add(cpuMesh);
 
   // Metallic Heat Spreader Top
   const heatSpreaderGeo = new THREE.BoxGeometry(9, 0.3, 9);
-  const heatSpreaderMat = new THREE.MeshStandardMaterial({ color: 0xe5a93c, metalness: 0.95, roughness: 0.1 });
+  const heatSpreaderMat = new THREE.MeshStandardMaterial({ color: 0xe11d48, metalness: 0.95, roughness: 0.1 });
   const heatSpreader = new THREE.Mesh(heatSpreaderGeo, heatSpreaderMat);
   heatSpreader.position.y = 2.15;
   cpuGroup.add(heatSpreader);
@@ -209,17 +209,17 @@ function init3DVideographyEngine() {
 
   // 4. Auxiliary Microchips (RAM, GPU, IOT, DSP, PWR, BUS, NET, AI)
   const chipsData = [
-    { x: -22, z: -14, w: 8, d: 10, col: 0x00f0ff },
-    { x: 22, z: -14, w: 10, d: 8, col: 0xffd700 },
-    { x: -22, z: 12, w: 9, d: 9, col: 0x00ff9d },
-    { x: 22, z: 12, w: 8, d: 10, col: 0xa855f7 },
-    { x: 0, z: -18, w: 12, d: 5, col: 0x00f0ff },
-    { x: 0, z: 18, w: 12, d: 5, col: 0xe5a93c }
+    { x: -22, z: -14, w: 8, d: 10, col: 0x00e676 },
+    { x: 22, z: -14, w: 10, d: 8, col: 0xe11d48 },
+    { x: -22, z: 12, w: 9, d: 9, col: 0x00e676 },
+    { x: 22, z: 12, w: 8, d: 10, col: 0xffffff },
+    { x: 0, z: -18, w: 12, d: 5, col: 0x00e676 },
+    { x: 0, z: 18, w: 12, d: 5, col: 0xe11d48 }
   ];
 
   chipsData.forEach(c => {
     const chipGeo = new THREE.BoxGeometry(c.w, 1.2, c.d);
-    const chipMat = new THREE.MeshStandardMaterial({ color: 0x0a1428, metalness: 0.85, roughness: 0.25 });
+    const chipMat = new THREE.MeshStandardMaterial({ color: 0x16181d, metalness: 0.85, roughness: 0.25 });
     const auxChip = new THREE.Mesh(chipGeo, chipMat);
     auxChip.position.set(c.x, 0.6, c.z);
     boardGroup.add(auxChip);
@@ -234,20 +234,20 @@ function init3DVideographyEngine() {
   // 5. Cylindrical Capacitors
   for (let i = 0; i < 8; i++) {
     const capGeo = new THREE.CylinderGeometry(1.4, 1.4, 4.0, 16);
-    const capMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.9, roughness: 0.2 });
+    const capMat = new THREE.MeshStandardMaterial({ color: 0x22252a, metalness: 0.9, roughness: 0.2 });
     const cap = new THREE.Mesh(capGeo, capMat);
     cap.position.set(-14 + i * 4.0, 2.0, -22);
     boardGroup.add(cap);
 
     const capTopGeo = new THREE.CylinderGeometry(1.35, 1.35, 0.2, 16);
-    const capTopMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.95 });
+    const capTopMat = new THREE.MeshStandardMaterial({ color: 0xf3f4f6, metalness: 0.95 });
     const capTop = new THREE.Mesh(capTopGeo, capTopMat);
     capTop.position.set(-14 + i * 4.0, 4.1, -22);
     boardGroup.add(capTop);
   }
 
   // 6. Glowing Status LEDs
-  const ledColors = [0x00ff9d, 0x00f0ff, 0xffd700, 0xa855f7];
+  const ledColors = [0x00e676, 0xe11d48, 0xffffff, 0x00e676];
   const leds = [];
   ledColors.forEach((col, idx) => {
     const ledLight = new THREE.PointLight(col, 3.5, 20);
@@ -285,7 +285,7 @@ function init3DVideographyEngine() {
 
   particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
   const particleMat = new THREE.PointsMaterial({
-    color: 0x00f0ff,
+    color: 0x00e676,
     size: 0.7,
     transparent: true,
     opacity: 0.9
@@ -384,7 +384,7 @@ function init3DVideographyEngine() {
 
 
     // Animate CPU Heat Spreader Glow
-    heatSpreaderMat.color.setHSL(0.12, 0.9, 0.4 + Math.sin(elapsedTime * 3) * 0.18);
+    heatSpreaderMat.color.setHSL(0.96, 0.82, 0.42 + Math.sin(elapsedTime * 3) * 0.12);
 
     // Move electrical current particles
     const positions = particleSystem.geometry.attributes.position.array;
@@ -439,7 +439,7 @@ function initSparkEngine() {
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
         radius: 1.5 + Math.random() * 2,
-        color: Math.random() > 0.4 ? '#ffd700' : '#00f0ff',
+        color: Math.random() > 0.45 ? '#00e676' : '#e11d48',
         life: 1,
         decay: 0.02 + Math.random() * 0.03
       });

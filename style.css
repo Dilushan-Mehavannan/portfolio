@@ -6,36 +6,38 @@
    0. DESIGN TOKENS & PCB SUBSTRATE PALETTE
    -------------------------------------------------------------------------- */
 :root {
-  /* PCB Substrate Backgrounds */
-  --pcb-dark: #030611;
-  --pcb-substrate: #060b1a;
-  --pcb-card-bg: rgba(8, 14, 30, 0.82);
-  --pcb-card-hover: rgba(14, 24, 48, 0.92);
+  /* Charcoal Black Substrate Backgrounds */
+  --pcb-dark: #0e0f11;
+  --pcb-substrate: #141619;
+  --pcb-card-bg: rgba(20, 22, 26, 0.90);
+  --pcb-card-hover: rgba(28, 31, 37, 0.96);
   
-  /* Circuit Traces & Metallics */
-  --copper-gold: #e5a93c;
-  --copper-glow: #ffd700;
-  --copper-dark: #8a5e18;
-  --silver-metal: #cbd5e1;
-  --solder-pad: #d1d5db;
+  /* Crimson Red & Metallic Accents */
+  --copper-gold: #e11d48;
+  --copper-glow: #ff2e55;
+  --copper-dark: #9f1239;
+  --silver-metal: #e5e7eb;
+  --solder-pad: #f3f4f6;
   
-  /* Neon Signal Indicators */
-  --neon-cyan: #00f0ff;
-  --neon-green: #00ff9d;
-  --neon-purple: #a855f7;
-  --neon-amber: #f59e0b;
-  --neon-red: #ef4444;
+  /* Aurora Green & Crimson Signal Indicators */
+  --neon-cyan: #00e676;
+  --neon-green: #00e676;
+  --neon-purple: #e11d48;
+  --neon-amber: #ff2e55;
+  --neon-red: #e11d48;
 
   /* Borders & Silk-Screen */
-  --pcb-border: rgba(229, 169, 60, 0.22);
-  --pcb-border-bright: rgba(0, 240, 255, 0.55);
-  --silkscreen-white: rgba(255, 255, 255, 0.65);
-  --silkscreen-dim: rgba(255, 255, 255, 0.25);
+  --pcb-border: rgba(255, 255, 255, 0.12);
+  --pcb-border-bright: rgba(0, 230, 118, 0.55);
+  --silkscreen-white: rgba(255, 255, 255, 0.78);
+  --silkscreen-dim: rgba(255, 255, 255, 0.30);
   
-  /* Text Colors */
-  --text-white: #f8fafc;
-  --text-body: #94a3b8;
-  --text-muted: #64748b;
+  /* Crisp White & Neutral Text Colors */
+  --text-white: #ffffff;
+  --text-body: #b8bec8;
+  --text-muted: #7b8494;
+  --hero-light-panel: #eceef1;
+  --hero-charcoal-ink: #111214;
 
   /* Typography */
   --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
@@ -44,10 +46,10 @@
   --font-orbitron: 'Orbitron', sans-serif;
 
   /* Shadows & Glow Effects */
-  --glow-copper: 0 0 25px rgba(229, 169, 60, 0.35);
-  --glow-cyan: 0 0 25px rgba(0, 240, 255, 0.4);
-  --glow-green: 0 0 25px rgba(0, 255, 157, 0.4);
-  --shadow-card: 0 15px 35px rgba(0, 0, 0, 0.75);
+  --glow-copper: 0 0 24px rgba(225, 29, 72, 0.38);
+  --glow-cyan: 0 0 24px rgba(0, 230, 118, 0.38);
+  --glow-green: 0 0 24px rgba(0, 230, 118, 0.42);
+  --shadow-card: 0 16px 38px rgba(0, 0, 0, 0.78);
 
   --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-normal: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
@@ -110,7 +112,7 @@ ul {
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
-  background: radial-gradient(circle at center, #050a17 0%, #02040a 100%);
+  background: radial-gradient(circle at center, #16181d 0%, #0b0c0e 100%);
 }
 
 #pcb3d-canvas {
@@ -130,7 +132,7 @@ ul {
   padding: 1.8rem 2.8rem;
   z-index: 2;
   font-family: var(--font-tech);
-  color: rgba(0, 240, 255, 0.7);
+  color: rgba(0, 230, 118, 0.55);
   font-size: 0.75rem;
   letter-spacing: 1px;
 }
@@ -294,10 +296,10 @@ ul {
   justify-content: space-between;
   padding: 0 3.5rem;
   z-index: 1000;
-  background: rgba(4, 7, 17, 0.9);
+  background: rgba(14, 15, 17, 0.92);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--pcb-border);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   transition: all var(--transition-normal);
 }
 
@@ -310,14 +312,14 @@ ul {
 .logo-chip-icon {
   width: 38px;
   height: 38px;
-  background: #0f182e;
-  border: 2px solid var(--copper-gold);
+  background: #141619;
+  border: 2px solid var(--crimson-red, #e11d48);
   border-radius: 6px;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 12px rgba(229, 169, 60, 0.3);
+  box-shadow: 0 0 12px rgba(225, 29, 72, 0.35);
 }
 
 .chip-notch {
@@ -503,51 +505,67 @@ ul {
 }
 
 .btn-pcb-primary {
-  background: linear-gradient(135deg, #b88220 0%, #e5a93c 50%, #ffd700 100%);
-  color: #040711;
+  background: linear-gradient(135deg, #00e676 0%, #00c853 100%);
+  color: #0e0f11;
   font-weight: 700;
-  box-shadow: 0 4px 20px rgba(229, 169, 60, 0.4);
-  border: 1px solid var(--copper-glow);
+  box-shadow: 0 4px 20px rgba(0, 230, 118, 0.35);
+  border: 1px solid #00e676;
 }
 .btn-pcb-primary:hover {
   transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 8px 30px rgba(229, 169, 60, 0.6), 0 0 15px var(--neon-cyan);
+  box-shadow: 0 8px 28px rgba(0, 230, 118, 0.55), 0 0 14px rgba(225, 29, 72, 0.35);
 }
 
 .btn-pcb-secondary {
-  background: #0d152a;
+  background: #141619;
   color: var(--text-white);
-  border: 1px solid var(--copper-gold);
+  border: 1px solid #e11d48;
 }
 .btn-pcb-secondary:hover {
-  background: #14203e;
-  border-color: var(--neon-cyan);
-  box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+  background: #1d2025;
+  border-color: #ff2e55;
+  box-shadow: 0 0 20px rgba(225, 29, 72, 0.4);
   transform: translateY(-2px);
 }
 
 .btn-pcb-ghost {
   background: transparent;
   color: var(--text-body);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 .btn-pcb-ghost:hover {
   color: var(--text-white);
-  border-color: var(--copper-gold);
-  background: rgba(229, 169, 60, 0.08);
+  border-color: var(--neon-green);
+  background: rgba(0, 230, 118, 0.08);
   transform: translateY(-2px);
 }
 
 .btn-pcb-outline {
   background: transparent;
-  color: var(--neon-cyan);
-  border: 1px solid var(--neon-cyan);
+  color: var(--neon-green);
+  border: 1px solid var(--neon-green);
   padding: 0.5rem 1.2rem;
   font-size: 0.78rem;
 }
 .btn-pcb-outline:hover {
-  background: rgba(0, 240, 255, 0.12);
-  box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+  background: rgba(0, 230, 118, 0.12);
+  box-shadow: 0 0 15px rgba(0, 230, 118, 0.4);
+}
+
+.nav-contact-pill {
+  background: #ffffff !important;
+  color: #0e0f11 !important;
+  border: 1px solid #ffffff !important;
+  border-radius: 999px !important;
+  padding: 0.5rem 1.35rem !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 16px rgba(255, 255, 255, 0.14) !important;
+}
+.nav-contact-pill:hover {
+  background: #00e676 !important;
+  border-color: #00e676 !important;
+  color: #0e0f11 !important;
+  box-shadow: 0 6px 22px rgba(0, 230, 118, 0.45) !important;
 }
 
 .btn-sm { padding: 0.45rem 1.1rem; font-size: 0.78rem; }
@@ -579,10 +597,41 @@ ul {
 
 .hero-pcb-section {
   min-height: 100vh;
-  padding: 140px 0 70px;
+  padding: 130px 0 60px;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: #0e0f11;
+}
+
+/* Reference-inspired diagonal white split panel on left */
+.hero-pcb-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+  clip-path: polygon(0 0, 56% 0, 44% 100%, 0 100%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Subtle Aurora Green + Crimson Red diagonal accent seam */
+.hero-pcb-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #00e676 0%, #e11d48 100%);
+  clip-path: polygon(55.7% 0, 56.2% 0, 44.2% 100%, 43.7% 100%);
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.hero-pcb-section .container {
+  position: relative;
+  z-index: 2;
 }
 
 .container {
@@ -617,8 +666,8 @@ ul {
 }
 
 .hero-status-badge-inline {
-  background: #081026;
-  border: 1px solid var(--neon-green);
+  background: #111214;
+  border: 1px solid #00e676;
   padding: 0.4rem 1.1rem;
   border-radius: 30px;
   display: inline-flex;
@@ -626,21 +675,21 @@ ul {
   gap: 0.6rem;
   font-family: var(--font-tech);
   font-size: 0.75rem;
-  color: var(--neon-green);
-  box-shadow: 0 0 14px rgba(0, 255, 157, 0.22);
+  color: #00e676;
+  box-shadow: 0 4px 14px rgba(0, 230, 118, 0.18);
 }
 
-/* Editorial arch portrait card */
+/* Editorial portrait card on charcoal black side */
 .hero-chip-card {
   position: relative;
   width: min(100%, 350px);
-  height: 425px;
+  height: 430px;
   margin: 0 auto;
-  padding: 8px;
-  border: 1px solid rgba(0, 240, 255, 0.55);
-  border-radius: 48% 48% 28px 28px;
-  background: linear-gradient(145deg, rgba(0, 240, 255, 0.8), rgba(229, 169, 60, 0.8) 48%, rgba(0, 240, 255, 0.18));
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5), 0 0 36px rgba(0, 240, 255, 0.14);
+  padding: 6px;
+  border: 1px solid rgba(0, 230, 118, 0.5);
+  border-radius: 28px;
+  background: linear-gradient(145deg, rgba(0, 230, 118, 0.85), rgba(225, 29, 72, 0.85) 52%, rgba(255, 255, 255, 0.16));
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7), 0 0 32px rgba(0, 230, 118, 0.15);
   perspective: 1000px;
   transform-style: preserve-3d;
   transition: transform 0.2s ease-out;
@@ -649,27 +698,27 @@ ul {
   content: '';
   position: absolute;
   z-index: -1;
-  inset: 14px -18px -14px 18px;
-  border: 1px solid rgba(229, 169, 60, 0.4);
+  inset: 14px -16px -14px 16px;
+  border: 1px solid rgba(225, 29, 72, 0.45);
   border-radius: inherit;
-  transform: rotate(5deg);
+  transform: rotate(4deg);
   transition: transform 0.35s ease, border-color 0.35s ease;
 }
 .hero-chip-card:hover {
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.58), 0 0 48px rgba(0, 240, 255, 0.24);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75), 0 0 42px rgba(225, 29, 72, 0.28);
 }
 .hero-chip-card:hover::before {
-  border-color: rgba(0, 240, 255, 0.7);
-  transform: rotate(2deg) translateY(-4px);
+  border-color: rgba(0, 230, 118, 0.75);
+  transform: rotate(1.5deg) translateY(-4px);
 }
 
 .photo-frame {
   position: relative;
   width: 100%;
   height: 100%;
-  border-radius: inherit;
+  border-radius: 22px;
   overflow: hidden;
-  background: #091024;
+  background: #141619;
   transition: transform 0.25s ease-out;
   transform-style: preserve-3d;
 }
@@ -783,13 +832,13 @@ ul {
 .solder-pad.bottom-left { bottom: -5px; left: -5px; }
 .solder-pad.bottom-right { bottom: -5px; right: -5px; }
 
-/* Hero Text Column */
+/* Hero Text Column (sits on crisp white/light diagonal panel on desktop) */
 .pcb-tag {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  background: rgba(0, 240, 255, 0.08);
-  border: 1px solid var(--neon-cyan);
+  background: #111214;
+  border: 1px solid #e11d48;
   padding: 0.4rem 1rem;
   border-radius: 20px;
   margin-bottom: 1.2rem;
@@ -797,55 +846,60 @@ ul {
 .pcb-mono-code {
   font-family: var(--font-tech);
   font-size: 0.78rem;
-  color: var(--neon-cyan);
+  color: #ffffff;
   letter-spacing: 1px;
 }
 
 .hero-title {
   font-size: clamp(2.5rem, 4.8vw, 4rem);
   font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.5px;
-  color: var(--text-white);
-  margin-bottom: 1.2rem;
+  line-height: 1.12;
+  letter-spacing: -0.8px;
+  color: #111214;
+  margin-bottom: 1.1rem;
 }
 
 .power-source-label {
-  font-family: var(--font-tech);
-  font-size: 0.9rem;
-  color: var(--neon-green);
-  letter-spacing: 2px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: #111214;
+  letter-spacing: 0.5px;
 }
 
 .gradient-gold-text {
-  background: linear-gradient(135deg, #ffffff 20%, #ffd700 60%, #e5a93c 100%);
+  background: linear-gradient(135deg, #0e0f11 35%, #e11d48 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .pcb-desc {
-  font-size: 1.08rem;
-  color: var(--text-body);
-  max-width: 660px;
-  margin-bottom: 1.8rem;
-  line-height: 1.7;
+  font-size: 1.02rem;
+  color: #374151;
+  max-width: 560px;
+  margin-bottom: 1.6rem;
+  line-height: 1.68;
+}
+.pcb-desc strong {
+  color: #111214;
 }
 
 .pcb-pill-cluster {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-bottom: 2.2rem;
+  gap: 0.55rem;
+  margin-bottom: 1.8rem;
+  max-width: 560px;
 }
 
 .pcb-pill {
-  background: #091024;
-  border: 1px solid var(--pcb-border);
-  padding: 0.35rem 0.9rem;
+  background: #141619;
+  border: 1px solid rgba(17, 18, 20, 0.18);
+  padding: 0.35rem 0.85rem;
   border-radius: 6px;
   font-family: var(--font-tech);
-  font-size: 0.78rem;
-  color: var(--text-white);
+  font-size: 0.76rem;
+  color: #ffffff;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -856,23 +910,33 @@ ul {
   height: 6px;
   border-radius: 50%;
 }
-.pill-dot.green { background: var(--neon-green); box-shadow: 0 0 6px var(--neon-green); }
-.pill-dot.cyan { background: var(--neon-cyan); box-shadow: 0 0 6px var(--neon-cyan); }
-.pill-dot.gold { background: var(--copper-gold); box-shadow: 0 0 6px var(--copper-gold); }
-.pill-dot.purple { background: var(--neon-purple); box-shadow: 0 0 6px var(--neon-purple); }
+.pill-dot.green { background: #00e676; box-shadow: 0 0 6px #00e676; }
+.pill-dot.cyan { background: #ffffff; box-shadow: 0 0 6px #ffffff; }
+.pill-dot.gold { background: #e11d48; box-shadow: 0 0 6px #e11d48; }
+.pill-dot.purple { background: #ff2e55; box-shadow: 0 0 6px #ff2e55; }
 
 .hero-cta-group {
   display: flex;
   align-items: center;
-  gap: 1.2rem;
+  gap: 1rem;
   flex-wrap: wrap;
-  margin-bottom: 2.2rem;
+  margin-bottom: 1.8rem;
+}
+
+.hero-text-column .btn-pcb-ghost {
+  color: #111214;
+  border-color: rgba(17, 18, 20, 0.3);
+}
+.hero-text-column .btn-pcb-ghost:hover {
+  background: #111214;
+  color: #ffffff;
+  border-color: #00e676;
 }
 
 .hero-social-row {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.9rem;
 }
 
 .pcb-social-btn {
@@ -880,20 +944,21 @@ ul {
   width: 44px;
   height: 44px;
   border-radius: 8px;
-  background: #0d152a;
-  border: 1px solid var(--pcb-border);
+  background: #d5d8de;
+  border: 1px solid rgba(17, 18, 20, 0.15);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--copper-gold);
+  color: #111214;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
   transition: all var(--transition-fast);
 }
 .pcb-social-btn svg { width: 20px; height: 20px; }
 .pcb-social-btn:hover {
-  background: #14203e;
-  border-color: var(--neon-cyan);
-  color: var(--neon-cyan);
-  box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+  background: #111214;
+  border-color: #00e676;
+  color: #00e676;
+  box-shadow: 0 6px 16px rgba(0, 230, 118, 0.3);
   transform: translateY(-3px);
 }
 
@@ -1991,6 +2056,29 @@ ul {
    15. RESPONSIVE DESIGN
    -------------------------------------------------------------------------- */
 @media (max-width: 1024px) {
+  .hero-pcb-section::before,
+  .hero-pcb-section::after {
+    display: none;
+  }
+  .hero-title,
+  .power-source-label {
+    color: #ffffff;
+  }
+  .gradient-gold-text {
+    background: linear-gradient(135deg, #ffffff 30%, #00e676 75%, #e11d48 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .pcb-desc {
+    color: #b8bec8;
+  }
+  .pcb-desc strong {
+    color: #ffffff;
+  }
+  .hero-text-column .btn-pcb-ghost {
+    color: #b8bec8;
+    border-color: rgba(255, 255, 255, 0.2);
+  }
   .hero-container {
     grid-template-columns: 1fr;
     text-align: center;
